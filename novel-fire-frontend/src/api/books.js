@@ -55,5 +55,23 @@ export const booksAPI = {
   createReview: async (reviewData) => {
     const response = await apiClient.post('/reviews', reviewData);
     return response.data;
+  },
+
+  // Create chapter
+  createChapter: async (bookId, chapterData) => {
+    const response = await apiClient.post('/chapters', { ...chapterData, book: bookId });
+    return response.data;
+  },
+
+  // Update chapter
+  updateChapter: async (chapterId, chapterData) => {
+    const response = await apiClient.put(`/chapters/${chapterId}`, chapterData);
+    return response.data;
+  },
+
+  // Delete chapter
+  deleteChapter: async (chapterId) => {
+    const response = await apiClient.delete(`/chapters/${chapterId}`);
+    return response.data;
   }
 };

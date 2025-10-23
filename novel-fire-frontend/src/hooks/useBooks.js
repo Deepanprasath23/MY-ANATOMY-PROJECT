@@ -98,9 +98,48 @@ export const useCreateReview = () => {
     mutationFn: booksAPI.createReview,
     onSuccess: (data, variables) => {
       // Invalidate book reviews
-      queryClient.invalidateQueries({ 
-        queryKey: BOOKS_QUERY_KEYS.reviews(variables.book) 
+      queryClient.invalidateQueries({
+        queryKey: BOOKS_QUERY_KEYS.reviews(variables.book)
       });
+    },
+  });
+};
+
+// Create chapter mutation
+export const useCreateChapter = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ bookId, chapterData }) => booksAPI.createChapter(bookId, chapterData),
+    onSuccess: (data, variables) => {
+      // Invalidate book chapters
+      queryClient.invalidateQueries({ queryKey: BOOKS_QUERY_KEYS.chapters(variables.bookId) });
+    },
+  });
+};
+
+// Update chapter mutation
+export const useUpdateChapter = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ chapterId, chapterData }) => booksAPI.updateChapter(chapterId, chapterData),
+    onSuccess: (data, variables) => {
+      // Invalidate book chapters
+      queryClient.invalidateQueries({ queryKey: BOOKS_QUERY_KEYS.chapters(variables.bookId) });
+    },
+  });
+};
+
+// Delete chapter mutation
+export const useDeleteChapter = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: booksAPI.deleteChapter,
+    onSuccess: (data, chapterId) => {
+      // Invalidate all book chapters (since we don't know the bookId from chapterId)
+      queryClient.invalidateQueries({ queryKey: BOOKS_QUERY_KEYS.all });
     },
   });
 };
